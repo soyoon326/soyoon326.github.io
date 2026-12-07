@@ -1,17 +1,6 @@
 /* Shared layout and typography. Colors come from the --vars that
    theme.scss / theme-dark.scss define, so this file serves both modes. */
 
-/* MaruBuri, registered under one family so font-weight picks the real
-   SemiBold face. Naver's own stylesheet gives every weight its own family
-   name, which makes browsers fake the bold. Only SemiBold is used. */
-@font-face {
-  font-family: "Maru Buri";
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-  src: url("https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-SemiBold.woff2") format("woff2");
-}
-
 /* ---------- Korean text ---------- */
 
 body {
@@ -38,7 +27,8 @@ main li {
 
 h1, h2, h3, h4,
 .title {
-  letter-spacing: -0.015em;
+  font-weight: 700;
+  letter-spacing: -0.025em;
 }
 
 main h2 {
@@ -257,15 +247,15 @@ main a:hover {
 }
 
 .path-title {
-  font-family: "Maru Buri", "Noto Serif KR", serif;
-  font-size: 1.35rem;
-  font-weight: 600;
+  font-size: 1.3rem;
+  font-weight: 700;
   line-height: 1.4;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.025em;
   margin: 0.2rem 0 0.2rem;
 }
 
 .path-title a {
+  font-weight: inherit;
   color: var(--ink);
   text-decoration: none;
 }
@@ -315,11 +305,10 @@ main a:hover {
 /* ---------- Home ---------- */
 
 .home-lede {
-  font-family: "Maru Buri", "Noto Serif KR", serif;
   font-size: 1.75rem;
-  font-weight: 600;
-  line-height: 1.5;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.035em;
   margin: 0.5rem 0 3.2rem;
   max-width: 20em;
   text-wrap: balance;
@@ -394,8 +383,7 @@ div.quarto-listing-category .category.active {
 }
 
 .theorem-title {
-  font-family: "Maru Buri", "Noto Serif KR", serif;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 /* Quarto tags remarks and solutions with the `proof` class too,
