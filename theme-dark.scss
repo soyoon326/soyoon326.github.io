@@ -1,150 +1,51 @@
 /*-- scss:defaults --*/
 
-$web-font-path: "https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&family=Noto+Sans+KR:wght@400..700&family=Noto+Serif+KR:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap";
+$violet: #8146E6;
+$purple: #A35BF0;
+$orchid: #CF73E8;
+$pink:   #F3A8EE;
+$night:  #17131F;   // the logo pack's own dark background
 
-$font-family-sans-serif: "Source Sans 3", "Noto Sans KR", system-ui, -apple-system, sans-serif;
-$headings-font-family: "Source Serif 4", "Noto Serif KR", Georgia, "Times New Roman", serif;
-$font-family-monospace: "JetBrains Mono", Consolas, "Courier New", monospace;
-$headings-font-weight: 600;
+$body-bg: $night;
+$body-color: #E9E4F0;
+$primary: $orchid;
+$link-color: $pink;
+$link-decoration: underline;
+
+$font-family-sans-serif: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+$headings-font-family: "Maru Buri", "Noto Serif KR", "Apple Myungjo", serif;
+$font-family-monospace: ui-monospace, "Cascadia Code", Consolas, monospace;
+
 $font-size-root: 17px;
-$line-height-base: 1.7;
-$link-color: #62a0ea;
-$link-decoration: none;
+$line-height-base: 1.8;
+$headings-font-weight: 600;
+$headings-line-height: 1.4;
+
+$navbar-bg: $body-bg;
+$navbar-fg: #E9E4F0;
+$navbar-hl: $pink;
+$footer-bg: $body-bg;
+$footer-fg: #A79FB5;
+
+$code-bg: #201A2B;
+$grid-body-width: 700px;
 
 /*-- scss:rules --*/
 
-@import url($web-font-path);
-
-// ---------- Typography polish ----------
-
-h1, h2, h3, h4 {
-  letter-spacing: -0.01em;
-}
-
-h2 {
-  margin-top: 2.2rem;
-  border-bottom: 1px solid #3a3f44;
-  padding-bottom: 0.35rem;
-}
-
-a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.navbar-title {
-  font-family: "Source Serif 4", "Noto Serif KR", Georgia, serif;
-  font-weight: 600;
-}
-
-.quarto-title-banner h1.title {
-  font-family: "Source Serif 4", "Noto Serif KR", Georgia, serif;
-}
-
-blockquote {
-  border-left: 3px solid #62a0ea;
-  padding-left: 1rem;
-  color: #aab2ba;
-  font-style: italic;
-}
-
-// ---------- Theorem-like environments ----------
-
-.theorem,
-.lemma,
-.corollary,
-.proposition,
-.conjecture {
-  border-left: 4px solid #62a0ea;
-  background: rgba(98, 160, 234, 0.1);
-  border-radius: 0 6px 6px 0;
-  padding: 0.9rem 1.1rem;
-  margin: 1.4rem 0;
-}
-
-.definition,
-.example {
-  border-left: 4px solid #57e389;
-  background: rgba(87, 227, 137, 0.08);
-  border-radius: 0 6px 6px 0;
-  padding: 0.9rem 1.1rem;
-  margin: 1.4rem 0;
-}
-
-.exercise,
-.remark {
-  border-left: 4px solid #ffa348;
-  background: rgba(255, 163, 72, 0.08);
-  border-radius: 0 6px 6px 0;
-  padding: 0.9rem 1.1rem;
-  margin: 1.4rem 0;
-}
-
-.theorem .theorem-title,
-.lemma .theorem-title,
-.corollary .theorem-title,
-.proposition .theorem-title,
-.conjecture .theorem-title,
-.definition .theorem-title,
-.example .theorem-title,
-.exercise .theorem-title,
-.remark .theorem-title {
-  font-weight: 700;
-  font-family: "Source Serif 4", "Noto Serif KR", Georgia, serif;
-}
-
-// Quarto tags remarks and solutions with the `proof` class too,
-// so scope the proof-only styling to actual proofs.
-.proof:not(.remark):not(.solution) {
-  margin: 1.2rem 0 1.6rem 0;
-  padding-left: 1.1rem;
-  border-left: 2px dashed #555;
-}
-
-.proof:not(.remark):not(.solution) > *:last-child::after {
-  content: " ∎";
-  font-weight: 700;
-}
-
-// ---------- General polish ----------
-
-.quarto-title-banner {
-  background: linear-gradient(135deg, #0d2138, #163a5f);
-
-  &, h1, .title, .subtitle, .description, p, a {
-    color: #ffffff;
-  }
-
-  .quarto-categories .quarto-category {
-    color: rgba(255, 255, 255, 0.92);
-    border-color: rgba(255, 255, 255, 0.5);
-  }
-}
-
-.katex {
-  font-size: 1.06em;
-}
-
-// ---------- Listing cards ----------
-
-.quarto-listing .listing-category {
-  border-radius: 999px;
-}
-
-div.quarto-post {
-  padding: 1rem 1.1rem;
-  border: 1px solid #3a3f44;
-  border-radius: 10px;
-  margin-bottom: 1.1rem;
-  transition: box-shadow 0.15s ease, transform 0.15s ease;
-}
-
-div.quarto-post:hover {
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-  transform: translateY(-2px);
-}
-
-div.quarto-post .listing-title {
-  font-family: "Source Serif 4", "Noto Serif KR", Georgia, serif;
-  font-size: 1.25em;
+:root {
+  --ink: #E9E4F0;
+  --muted: #A79FB5;
+  --rule: #2C2438;
+  --surface: #201A2B;
+  --violet: #{$violet};
+  --accent-text: #{$orchid};   // small text in the accent color
+  --orchid: #{$orchid};
+  --pink: #{$pink};
+  --link: #{$pink};
+  --link-underline: #{$purple};
+  // The logo keeps white vertices on its dark avatar, so they stay white here too.
+  --vertex-fill: #FFFFFF;
+  --tint-violet: rgba(129, 70, 230, 0.16);
+  --tint-orchid: rgba(207, 115, 232, 0.12);
+  --tint-pink: rgba(243, 168, 238, 0.10);
 }

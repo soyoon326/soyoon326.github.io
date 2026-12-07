@@ -7,8 +7,10 @@ website:
   description: "이론 컴퓨터과학으로 가는 길에서 남기는 공부 기록, 증명 재구성, 연구 일지"
   site-url: https://soyoon326.github.io
   repo-url: https://github.com/soyoon326/soyoon326.github.io
-  favicon: favicon.svg
+  favicon: favicon.ico
   navbar:
+    logo: assets/logo.svg
+    logo-alt: "로고"
     left:
       - text: "글"
         href: index.qmd
@@ -22,14 +24,16 @@ website:
       - icon: rss
         href: index.xml
   page-footer:
-    center: "© 2026 김소윤 · [Quarto](https://quarto.org)로 만들었습니다"
+    left: "© 2026 김소윤"
+    right: "[Quarto](https://quarto.org)로 만들었습니다"
 
 format:
   html:
     theme:
-      light: [cosmo, theme.scss]
-      dark: [darkly, theme-dark.scss]
+      light: [default, theme.scss]
+      dark: [default, theme-dark.scss]
     css: styles.css
+    include-in-header: _includes/head.html
     html-math-method: katex
     lightbox: true
     toc: true

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="37 -11 544 704" width="544" height="704">
+  <title>Logo - color</title>
+  <g id="edges" fill="none">
+    <path id="arc-upper" d="M140,260 Q380,250 470,100" stroke="#A35BF0" stroke-width="58"/>
+    <line id="diagonal" x1="140" y1="260" x2="470" y2="430" stroke="#CF73E8" stroke-width="58"/>
+    <path id="arc-lower" d="M140,590 Q230,440 470,430" stroke="#F3A8EE" stroke-width="58"/>
+    <line id="edge-left" x1="140" y1="260" x2="140" y2="590" stroke="#8146E6" stroke-width="34"/>
+    <line id="edge-right" x1="470" y1="100" x2="470" y2="430" stroke="#8146E6" stroke-width="34"/>
+  </g>
+  <g id="vertices" fill="#FFFFFF" stroke="#8146E6" stroke-width="26">
+    <circle cx="140" cy="260" r="50"/>
+    <circle cx="470" cy="430" r="50"/>
+    <circle cx="140" cy="590" r="50"/>
+  </g>
+  <g id="flower">
+    <g id="flower-outline" fill="#8146E6"><circle cx="470.00" cy="70.00" r="41"/><circle cx="498.53" cy="90.73" r="41"/><circle cx="487.63" cy="124.27" r="41"/><circle cx="452.37" cy="124.27" r="41"/><circle cx="441.47" cy="90.73" r="41"/></g>
+    <g id="flower-fill" fill="#FFFFFF"><circle cx="470.00" cy="70.00" r="19"/><circle cx="498.53" cy="90.73" r="19"/><circle cx="487.63" cy="124.27" r="19"/><circle cx="452.37" cy="124.27" r="19"/><circle cx="441.47" cy="90.73" r="19"/><circle cx="470" cy="100" r="22"/></g>
+  </g>
+  <circle id="source-dot" cx="470" cy="100" r="14" fill="#8146E6"/>
+</svg>

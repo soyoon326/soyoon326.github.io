@@ -1,0 +1,19 @@
+```{=html}
+<ol class="path list">
+<% for (const item of items) { %>
+  <li class="path-item" <%= metadataAttrs(item) %>>
+    <span class="vertex" aria-hidden="true"></span>
+    <% if (item.date) { %><time class="path-date"><%= item.date %></time><% } %>
+    <h2 class="path-title"><a href="<%- item.path %>"><%= item.title %></a></h2>
+    <% if (item.description) { %><p class="path-desc"><%= item.description %></p><% } %>
+    <% if (item.categories) { %>
+    <p class="path-cats">
+      <% for (const category of item.categories) { %>
+      <a href="#category=<%= encodeURIComponent(category) %>" onclick="window.quartoListingCategory('<%= btoa(encodeURIComponent(category)) %>'); return false;"><%= category %></a>
+      <% } %>
+    </p>
+    <% } %>
+  </li>
+<% } %>
+</ol>
+```

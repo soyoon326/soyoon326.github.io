@@ -1,1 +1,507 @@
-/* css styles */
+/* Shared layout and typography. Colors come from the --vars that
+   theme.scss / theme-dark.scss define, so this file serves both modes. */
+
+/* MaruBuri, registered under one family so font-weight picks the real
+   SemiBold face. Naver's own stylesheet gives every weight its own family
+   name, which makes browsers fake the bold. Only SemiBold is used. */
+@font-face {
+  font-family: "Maru Buri";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("https://hangeul.pstatic.net/hangeul_static/webfont/MaruBuri/MaruBuri-SemiBold.woff2") format("woff2");
+}
+
+/* ---------- Korean text ---------- */
+
+body {
+  word-break: keep-all;          /* never split a Korean word across lines */
+  overflow-wrap: break-word;
+  font-feature-settings: "ss05"; /* Pretendard: rounder quotes and commas */
+  -webkit-font-smoothing: antialiased;
+}
+
+main p {
+  margin-bottom: 1.05em;
+}
+
+main li {
+  margin-bottom: 0.3em;
+}
+
+::selection {
+  background: var(--pink);
+  color: #17131F;
+}
+
+/* ---------- Headings ---------- */
+
+h1, h2, h3, h4,
+.title {
+  letter-spacing: -0.015em;
+}
+
+main h2 {
+  font-size: 1.4rem;
+  margin-top: 2.6rem;
+  margin-bottom: 0.9rem;
+  border-bottom: none;
+}
+
+main h3 {
+  font-size: 1.15rem;
+  margin-top: 2rem;
+}
+
+/* ---------- Links ---------- */
+
+main a {
+  color: var(--link);
+  text-decoration-color: var(--link-underline);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.15s ease;
+}
+
+main a:hover {
+  text-decoration-color: var(--link);
+}
+
+/* ---------- Navbar ---------- */
+
+.navbar {
+  box-shadow: none;
+  border-bottom: 1px solid var(--rule);
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+}
+
+.navbar-brand img,
+.navbar-logo {
+  max-height: 34px;
+  height: 34px;
+  width: auto;
+}
+
+.navbar-title {
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.navbar .nav-link {
+  font-weight: 500;
+}
+
+/* ---------- Post title block ----------
+   Title, then description, then one quiet row:
+   category, published, modified, author. */
+
+#title-block-header.quarto-title-block.default {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 1.4rem;
+  row-gap: 0.4rem;
+  margin-bottom: 2.6rem;
+}
+
+#title-block-header.quarto-title-block.default > .quarto-title {
+  display: contents;
+}
+
+#title-block-header.quarto-title-block.default .title {
+  order: 1;
+  flex-basis: 100%;
+  font-size: 2rem;
+  line-height: 1.35;
+  margin: 0;
+}
+
+#title-block-header.quarto-title-block.default > div:not(.quarto-title):not(.quarto-title-meta) {
+  order: 2;
+  flex-basis: 100%;
+}
+
+#title-block-header.quarto-title-block.default .description,
+#title-block-header.quarto-title-block.default .subtitle {
+  font-size: 1.1rem;
+  color: var(--muted);
+  margin: 0.2rem 0 0.6rem;
+}
+
+#title-block-header.quarto-title-block.default .quarto-categories {
+  order: 3;
+  display: flex;
+  gap: 0.9rem;
+  margin: 0;
+}
+
+#title-block-header.quarto-title-block.default .quarto-categories .quarto-category {
+  border: none;
+  padding: 0;
+  margin: 0;
+  opacity: 1;
+  text-transform: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  background: none;
+}
+
+#title-block-header.quarto-title-block.default .quarto-categories .quarto-category a {
+  color: var(--accent-text);
+  text-decoration: none;
+}
+
+#title-block-header.quarto-title-block.default .quarto-title-meta {
+  order: 4;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.4rem;
+  row-gap: 0.2rem;
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+#title-block-header.quarto-title-block.default .quarto-title-meta > div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+#title-block-header.quarto-title-block.default .quarto-title-meta-heading {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--muted);
+  opacity: 1;
+  margin: 0;
+}
+
+#title-block-header.quarto-title-block.default .quarto-title-meta-contents,
+#title-block-header.quarto-title-block.default .quarto-title-meta-contents p {
+  color: var(--ink);
+  margin: 0;
+}
+
+/* ---------- Path graph: the post list, and the timeline ----------
+   Each entry is a vertex on the logo's vertical edge. The last entry
+   is the oldest one, where everything started, so it gets the flower:
+   the logo's source vertex. */
+
+.path {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.path-item,
+.path > ul > li {
+  position: relative;
+  padding: 0 0 2.4rem 2.4rem;
+  margin: 0;
+}
+
+/* the edge to the next (older) vertex */
+.path-item:not(:last-child)::before,
+.path > ul > li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 0.95rem;
+  bottom: -0.95rem;
+  width: 3px;
+  background: var(--violet);
+}
+
+/* the vertex: white fill, violet ring, in the logo's proportions */
+.path-item > .vertex,
+.path > ul > li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.48rem;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--vertex-fill);
+  border: 3px solid var(--violet);
+  box-sizing: border-box;
+}
+
+/* the source vertex */
+.path-item:last-child > .vertex,
+.path > ul > li:last-child::after {
+  left: -4px;
+  top: 0.18rem;
+  width: 23px;
+  height: 23px;
+  border: none;
+  border-radius: 0;
+  background: url("assets/flower.svg") center / contain no-repeat;
+}
+
+.path > ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* --- post list entries --- */
+
+.path-date {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.path-title {
+  font-family: "Maru Buri", "Noto Serif KR", serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  margin: 0.2rem 0 0.2rem;
+}
+
+.path-title a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.path-title a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--pink);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.path-desc {
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0 0 0.3rem;
+}
+
+.path-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.path-cats a {
+  color: var(--accent-text);
+  text-decoration: none;
+}
+
+.path-cats a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--pink);
+}
+
+/* --- timeline entries (plain markdown list inside ::: {.path}) --- */
+
+.path > ul > li > strong:first-child {
+  display: block;
+  font-weight: 500;
+  font-size: 0.88rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Home ---------- */
+
+.home-lede {
+  font-family: "Maru Buri", "Noto Serif KR", serif;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  margin: 0.5rem 0 3.2rem;
+  max-width: 20em;
+  text-wrap: balance;
+}
+
+.home-lede p {
+  margin: 0;
+}
+
+/* Category filter in the margin: plain text list. */
+.quarto-listing-category-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: none;
+  letter-spacing: 0;
+  opacity: 1;
+}
+
+.quarto-listing-category .category {
+  font-size: 0.92rem;
+  padding: 0.1rem 0;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.quarto-listing-category .category.active,
+div.quarto-listing-category .category.active {
+  color: var(--accent-text);
+  font-weight: 650;
+}
+
+.quarto-listing-category .category .quarto-category-count {
+  color: var(--muted);
+}
+
+/* ---------- Theorem-like environments ----------
+   Three steps of the logo's paint mixing:
+   violet for statements, orchid for definitions and examples,
+   pink for exercises and remarks. */
+
+.theorem,
+.lemma,
+.corollary,
+.proposition,
+.conjecture,
+.definition,
+.example,
+.exercise,
+.remark {
+  margin: 1.6rem 0;
+  padding: 0.9rem 1.15rem;
+  border-left: 4px solid var(--violet);
+  background: var(--tint-violet);
+}
+
+:is(.theorem, .lemma, .corollary, .proposition, .conjecture,
+    .definition, .example, .exercise, .remark) > :last-child {
+  margin-bottom: 0;
+}
+
+.definition,
+.example {
+  border-left-color: var(--orchid);
+  background: var(--tint-orchid);
+}
+
+.exercise,
+.remark {
+  border-left-color: var(--pink);
+  background: var(--tint-pink);
+}
+
+.theorem-title {
+  font-family: "Maru Buri", "Noto Serif KR", serif;
+  font-weight: 600;
+}
+
+/* Quarto tags remarks and solutions with the `proof` class too,
+   so scope the proof-only styling to actual proofs. */
+.proof:not(.remark):not(.solution) {
+  margin: 1.3rem 0 1.8rem;
+  padding-left: 1.15rem;
+  border-left: 2px dashed var(--rule);
+}
+
+.proof:not(.remark):not(.solution) > *:last-child::after {
+  content: " ∎";
+  color: var(--accent-text);
+}
+
+/* ---------- Math, code, quotes, tables ---------- */
+
+.katex {
+  font-size: 1.05em;
+}
+
+.katex-display {
+  margin: 1.4rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+blockquote {
+  border-left: 4px solid var(--pink);
+  padding: 0.2rem 0 0.2rem 1.1rem;
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+code {
+  color: var(--ink);
+  background: var(--surface);
+  padding: 0.1em 0.35em;
+}
+
+div.sourceCode,
+pre {
+  background: var(--surface);
+  border: none;
+}
+
+table {
+  font-size: 0.95rem;
+}
+
+/* ---------- TOC ---------- */
+
+#TOC .nav-link,
+#toc-title {
+  font-size: 0.86rem;
+}
+
+#toc-title {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* ---------- Footer ---------- */
+
+.nav-footer {
+  border-top: 1px solid var(--rule);
+  font-size: 0.86rem;
+}
+
+/* ---------- About ---------- */
+
+.quarto-about-solana .about-image,
+.quarto-about-trestles .about-image {
+  border-radius: 0;
+  object-fit: contain;
+}
+
+/* ---------- Focus and motion ---------- */
+
+a:focus-visible,
+.category:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 575px) {
+  .navbar-title {
+    font-size: 1.05rem;
+  }
+  .home-lede {
+    font-size: 1.4rem;
+    margin-bottom: 2.4rem;
+  }
+  #title-block-header.quarto-title-block.default .title {
+    font-size: 1.6rem;
+  }
+  .path-title {
+    font-size: 1.2rem;
+  }
+}

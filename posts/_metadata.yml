@@ -1,4 +1,3 @@
 # options specified here will apply to all posts in this folder
 author: "Soyoon Kim"
 freeze: true
-title-block-banner: true

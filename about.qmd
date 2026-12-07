@@ -1,8 +1,11 @@
 ---
 title: "소개"
-image: profile.svg
+image: assets/logo.svg
+image-alt: "김소윤의 로고: 다이아몬드 그래프와 꽃 정점"
 about:
   template: solana
+  image-shape: rectangle
+  image-width: 9em
   links:
     - icon: github
       text: GitHub
