@@ -461,6 +461,10 @@ table {
   object-fit: contain;
 }
 
+div.quarto-about-solana .poster-link {
+  display: inline-block;
+}
+
 /* Visitors arrive here from a QR code on a phone: Quarto's stacked layout
    centers everything, so left-align it and keep the logo small enough
    for the contact links and CV to come up early. */
