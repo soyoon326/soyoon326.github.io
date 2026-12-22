@@ -461,6 +461,35 @@ table {
   object-fit: contain;
 }
 
+/* Visitors arrive here from a QR code on a phone: Quarto's stacked layout
+   centers everything, so left-align it and keep the logo small enough
+   for the contact links and CV to come up early. */
+@media (max-width: 991.98px) {
+  div.quarto-about-solana {
+    padding-top: 1.5em !important;
+  }
+  div.quarto-about-solana .about-entity {
+    align-items: flex-start;
+    text-align: left;
+  }
+  div.quarto-about-solana .about-entity .about-image {
+    width: 4.5em !important;
+    margin-bottom: 0.8em;
+  }
+  div.quarto-about-solana .about-entity .about-links {
+    row-gap: 0.6em;
+    padding-bottom: 1.2em;
+  }
+  div.quarto-about-solana .about-entity .about-link {
+    font-size: 1em;
+    text-align: left;
+    padding: 0.5em 0.8em;
+  }
+  div.quarto-about-solana .about-contents {
+    padding-right: 0;
+  }
+}
+
 /* ---------- Focus and motion ---------- */
 
 a:focus-visible,
